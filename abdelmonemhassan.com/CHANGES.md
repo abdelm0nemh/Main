@@ -127,8 +127,18 @@ Measured with Lighthouse (mobile) from a real browser before and after each chan
   autodiscover, MX, SPF, DKIM, SRV, verification TXT); `mail.abdelmonemhassan.com` now resolves to 198.12.243.34 and its
   mail server answers on port 25, so email delivery is fixed. Site still served directly by Apache (DNS only): 200 on
   home, /ad-videos/, /ar/, /llms.txt; www redirects 301.
-- **Next: orange cloud** on the `abdelmonemhassan.com` A record and `www` CNAME (Cloudflare dashboard → DNS → Records),
-  once Overview shows Active and SSL/TLS → Edge Certificates shows the Universal certificate Active.
+- **Proxy on (2026-11-28).** Universal edge certificate Active (Let's Encrypt, to 2027-02-26); Monem switched the
+  `abdelmonemhassan.com` A record and `www` CNAME to Proxied; every mail-related record stays DNS only.
+  Verified through the Cloudflare edge (104.21.44.206): home, Ad Videos, Media Buying, Industries, /ar/, /es/,
+  Contact, About, Portfolio, Blog, llms.txt, sitemap.xml, robots.txt, theme CSS and an ad video all 200 from
+  `server: cloudflare`, HTML compressed with Brotli, no PHP fatals; static files cached at the edge (HIT); www → apex
+  and http → https 301; the custom login page and the CF7 REST endpoint work; `APP-DATA.SQL` still 403.
+  PHP sees the real visitor IP (REMOTE_ADDR equals CF-Connecting-IP), so Limit Login Attempts keeps working per visitor.
+  Public resolvers return Cloudflare IPs for @ and www, 198.12.243.34 for mail.
+- Cloudflare's "origin IP partially exposed" note is expected: mail/webmail/autodiscover share the server IP and must
+  stay DNS only for email to work.
+- Still open: delete the API token shown in the chat screenshot; page-cache rules stay disabled until a purge-only
+  token is connected to WordPress; optional DMARC record (Cloudflare recommendation).
 
 ## Needs your decision or input
 1. Confirm these FAQ answers before publishing: campaigns run in the client's own ad accounts; ad spend is paid
