@@ -120,12 +120,10 @@ Measured with Lighthouse (mobile) from a real browser before and after each chan
 
 ### Found, needs you
 - **Email to info@abdelmonemhassan.com cannot be delivered.** The MX record points to `mail.abdelmonemhassan.com`,
-  which has no DNS record. The mailbox exists on the hosting server (198.12.243.34). Fix: add an A record
-  `mail` → `198.12.243.34` in GoDaddy DNS (or in Cloudflare, DNS only / grey cloud).
-- **Cloudflare** (as on advansem.com, which gets edge caching, Brotli and HTTP/3): needs your Cloudflare account and a
-  nameserver change at GoDaddy. Records to carry over: A @ → 198.12.243.34; CNAME www, webmail, autodiscover → @;
-  MX @ → mail.abdelmonemhassan.com (priority 0); TXT SPF `v=spf1 a mx ptr include:secureserver.net ~all`;
-  TXT google-site-verification and openai-domain-verification; plus the new A `mail` record (DNS only).
+  which has no DNS record. The mailbox exists on the hosting server (198.12.243.34). The fix (A `mail` → `198.12.243.34`)
+  is already in the Cloudflare zone and takes effect when the nameservers are switched.
+- **Switch nameservers at GoDaddy** to `aurora.ns.cloudflare.com` and `piers.ns.cloudflare.com` (turn DNSSEC off first
+  if it is on). A follow-up check is scheduled for 2026-11-29 to turn the proxy on once the zone is active.
 
 ## Needs your decision or input
 1. Confirm these FAQ answers before publishing: campaigns run in the client's own ad accounts; ad spend is paid
