@@ -122,8 +122,13 @@ Measured with Lighthouse (mobile) from a real browser before and after each chan
 - **Email to info@abdelmonemhassan.com cannot be delivered.** The MX record points to `mail.abdelmonemhassan.com`,
   which has no DNS record. The mailbox exists on the hosting server (198.12.243.34). The fix (A `mail` → `198.12.243.34`)
   is already in the Cloudflare zone and takes effect when the nameservers are switched.
-- **Switch nameservers at GoDaddy** to `aurora.ns.cloudflare.com` and `piers.ns.cloudflare.com` (turn DNSSEC off first
-  if it is on). A follow-up check is scheduled for 2026-11-29 to turn the proxy on once the zone is active.
+- **Nameservers switched (2026-11-28), verified:** the .com registry and Google/Cloudflare resolvers return
+  `aurora`/`piers.ns.cloudflare.com`; no DNSSEC DS record; all records resolve as before (A, www, webmail,
+  autodiscover, MX, SPF, DKIM, SRV, verification TXT); `mail.abdelmonemhassan.com` now resolves to 198.12.243.34 and its
+  mail server answers on port 25, so email delivery is fixed. Site still served directly by Apache (DNS only): 200 on
+  home, /ad-videos/, /ar/, /llms.txt; www redirects 301.
+- **Next: orange cloud** on the `abdelmonemhassan.com` A record and `www` CNAME (Cloudflare dashboard → DNS → Records),
+  once Overview shows Active and SSL/TLS → Edge Certificates shows the Universal certificate Active.
 
 ## Needs your decision or input
 1. Confirm these FAQ answers before publishing: campaigns run in the client's own ad accounts; ad spend is paid
