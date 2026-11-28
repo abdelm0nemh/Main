@@ -102,6 +102,22 @@ Measured with Lighthouse (mobile) from a real browser before and after each chan
 - Arabic: name fixed again to "منعم" where machine translation wrote "مونيم"; "Media Buying" → "ميديا باينج".
 - Page generator kept at `build_pages.py` (the content of the three pages lives there).
 
+### Cloudflare (set up 2026-11-28, waiting for the nameserver switch)
+- Zone `abdelmonemhassan.com` created in Monem's Cloudflare account (Free plan, status pending).
+  Nameservers to set at GoDaddy: `aurora.ns.cloudflare.com`, `piers.ns.cloudflare.com` (same as advansem.com).
+- 15 DNS records: the 14 found at GoDaddy copied exactly (A @, CNAME www/webmail/autodiscover/autoconfig/_domainconnect,
+  DKIM secureserver1/2, MX, SRV _autodiscover._tcp, TXT SPF ×2, Google and OpenAI verification) plus the missing
+  `A mail → 198.12.243.34`, which fixes email delivery to info@abdelmonemhassan.com.
+- Every record is DNS only for now, so the switch changes nothing for visitors. The origin has a valid Let's Encrypt
+  certificate; once Cloudflare reports the zone active and its edge certificate issued, turn the orange cloud on for
+  `abdelmonemhassan.com` and `www` only (never for mail records).
+- Settings mirror advansem.com: SSL Full (strict), Brotli, HTTP/3, Early Hints, TLS 1.3 (minimum 1.2), automatic HTTPS
+  rewrites, Rocket Loader off, browser cache TTL "respect existing headers".
+- Page-cache rules (request + response phase, adapted from advansem.com, excluding wp-admin, .php, sitemaps, feeds,
+  llms.txt, booking pages, previews and logged-in visitors) are created **disabled**: enable them only once
+  WordPress can clear Cloudflare on every edit (needs a purge-only API token), or edits could stay hidden up to 4 hours.
+- The API token shared in the chat screenshot should be deleted in Cloudflare once the proxy is on.
+
 ### Found, needs you
 - **Email to info@abdelmonemhassan.com cannot be delivered.** The MX record points to `mail.abdelmonemhassan.com`,
   which has no DNS record. The mailbox exists on the hosting server (198.12.243.34). Fix: add an A record
