@@ -94,6 +94,9 @@ function monem_page_ids() {
 			'consultation' => 2361,
 			'portfolio'    => 1288,
 			'blog'         => 30,
+			'media_buying' => 4599,
+			'industries'   => 4600,
+			'ad_videos'    => 4601,
 			'packages'     => array(
 				2884 => 'Focused budget',
 				2894 => 'Expansion budget',
@@ -158,7 +161,7 @@ function monem_price_tables( $post_id ) {
 			if ( ! $hide && isset( $n['widgetType'] ) && 'growth-pricing-table-addons' === $n['widgetType'] && isset( $s['growth_price'] ) && is_numeric( $s['growth_price'] ) ) {
 				$rows[] = array(
 					trim( wp_strip_all_tags( (string) ( $s['pricing_title'] ?? '' ) ) ),
-					trim( wp_strip_all_tags( (string) ( $s['price_content_editor'] ?? '' ) ) ),
+					trim( wp_strip_all_tags( preg_replace( '#</li>\s*#', '; ', (string) ( $s['price_content_editor'] ?? '' ) ) ), " ;\n" ),
 					(float) $s['growth_price'],
 					trim( (string) ( $s['growth_period'] ?? '' ) ),
 				);
@@ -322,6 +325,59 @@ add_filter(
 			$graph[] = $service;
 		}
 
+		// Media buying hub: one Service, one Offer per budget level, priced from its cheapest package.
+		if ( is_page( $ids['media_buying'] ) ) {
+			$offers = array();
+			foreach ( $ids['packages'] as $pkg_id => $label ) {
+				$rows = monem_price_tables( $pkg_id );
+				if ( ! $rows || 'publish' !== get_post_status( $pkg_id ) ) {
+					continue;
+				}
+				$offers[] = array(
+					'@type'              => 'Offer',
+					'name'               => $label,
+					'url'                => get_permalink( $pkg_id ),
+					'priceCurrency'      => 'USD',
+					'priceSpecification' => array(
+						'@type'         => 'UnitPriceSpecification',
+						'minPrice'      => min( array_column( $rows, 2 ) ),
+						'maxPrice'      => max( array_column( $rows, 2 ) ),
+						'priceCurrency' => 'USD',
+						'unitText'      => 'month',
+					),
+				);
+			}
+			$graph[] = array(
+				'@type'           => 'Service',
+				'@id'             => get_permalink() . '#service',
+				'name'            => 'Freelance media buying',
+				'serviceType'     => 'Media buying',
+				'description'     => 'Paid campaigns on Meta, Google, TikTok, Snapchat and LinkedIn planned, run and reported by Abdelmonem Hassan as one plan, priced by monthly ad budget. Ad spend is paid directly to the platforms.',
+				'provider'        => array( '@id' => $pid ),
+				'areaServed'      => 'Worldwide',
+				'url'             => get_permalink(),
+				'hasOfferCatalog' => array( '@type' => 'OfferCatalog', 'name' => 'Media buying packages', 'itemListElement' => $offers ),
+			);
+		}
+		// Ad videos: prices read from the visible pricing cards.
+		if ( is_page( $ids['ad_videos'] ) ) {
+			$offers = array();
+			foreach ( monem_price_tables( $ids['ad_videos'] ) as $row ) {
+				$offers[] = array( '@type' => 'Offer', 'name' => $row[0], 'description' => $row[1], 'price' => $row[2], 'priceCurrency' => 'USD', 'url' => get_permalink() . '#video-packages' );
+			}
+			$graph[] = array(
+				'@type'           => 'Service',
+				'@id'             => get_permalink() . '#service',
+				'name'            => 'Ad video production',
+				'serviceType'     => 'Video advertising production',
+				'description'     => '15- or 30-second video ads for social and video platforms, delivered in 9:16, 1:1 and 16:9 sizes, with a storyboard approved before production and two rounds of changes.',
+				'provider'        => array( '@id' => $pid ),
+				'areaServed'      => 'Worldwide',
+				'url'             => get_permalink(),
+				'hasOfferCatalog' => array( '@type' => 'OfferCatalog', 'name' => 'Ad video packages', 'itemListElement' => $offers ),
+			);
+		}
+
 		// 4. FAQ
 		if ( is_singular() || is_front_page() ) {
 			$faq = monem_page_faq( get_queried_object_id() );
@@ -415,7 +471,7 @@ function monem_llms_txt() {
 
 	$out .= "## Main pages\n\n";
 	$out .= $link( (int) get_option( 'page_on_front' ) );
-	foreach ( array( 'about', 'services', 'portfolio', 'contact', 'blog' ) as $key ) {
+	foreach ( array( 'about', 'services', 'media_buying', 'ad_videos', 'industries', 'portfolio', 'contact', 'blog' ) as $key ) {
 		$out .= $link( $ids[ $key ] );
 	}
 
@@ -431,6 +487,13 @@ function monem_llms_txt() {
 		}
 		$out .= "\n";
 	}
+
+	$out .= "## Ad video packages (" . get_permalink( $ids['ad_videos'] ) . ")\n\n";
+	$out .= "15- or 30-second video ads in 9:16, 1:1 and 16:9 sizes, storyboard approved first, two rounds of changes. Prices in US dollars.\n\n";
+	foreach ( monem_price_tables( $ids['ad_videos'] ) as $row ) {
+		$out .= '- ' . $row[0] . ': $' . rtrim( rtrim( number_format( $row[2], 2, '.', '' ), '0' ), '.' ) . ' ' . $row[3] . ( '' !== $row[1] ? ' (' . $row[1] . ')' : '' ) . "\n";
+	}
+	$out .= "\n";
 
 	$out .= "## Case studies and work samples\n\n";
 	foreach ( get_posts( array( 'post_type' => 'portfolio', 'post_status' => 'publish', 'numberposts' => 40, 'orderby' => 'date', 'order' => 'DESC' ) ) as $post ) {

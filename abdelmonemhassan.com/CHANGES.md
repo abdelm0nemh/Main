@@ -80,6 +80,37 @@ title, description, canonical, robots and all visible text. Two snapshots in a r
   Turned off with `add_filter( 'mcp_adapter_create_default_server', '__return_false' );` in growth-child/functions.php;
   Elementor's own MCP server and the Novamira connector are unaffected. Log is clean since.
 
+## Round 4 (2026-11-28): speed, Media Buying, Industries, Ad Videos
+Measured with Lighthouse (mobile) from a real browser before and after each change.
+- Speed. The title banner on every inner page and post is `uploads/2024/02/Abdelmonem-Hassan-Picture.webp`
+  (set in Theme Options, under a 90% dark overlay). It was 483 KB; recompressed in place to 34 KB (original kept in
+  `private-backups-moved-from-public_html/images-before-recompress/`). About 77 → 86, package page 78 → 94,
+  Portfolio 76 → 89, about 450 KB less per page. Homepage stayed in the 90s, articles 99.
+- Growth Core requested `growth/assets/css/font-awesome-5-pro.css`, which does not exist, on every page (a failing
+  stylesheet request). `inc/monem-perf.php` skips it while the file is missing; pages are pixel-identical.
+- Theme Options (Redux) changes now clear the WP Rocket cache (`inc/monem-perf.php`).
+- New pages, built with the site's own Elementor/Growth widgets and editable in Elementor:
+  `/media-buying/` (4599), `/industries/` (4600), `/ad-videos/` (4601). First person, Monem's own pricing
+  (media buying links to the existing Focused/Expansion/Growth package pages, not AdvanSEM's agency prices).
+  Each has an FAQ (FAQPage schema), meta title/description; Media Buying and Ad Videos carry Service + Offer schema
+  read from the visible prices; all three are in llms.txt and the sitemap. Lighthouse mobile 99 / 99 / 97.
+- 26 ad video samples copied from AdvanSEM's media into this site as `monem-ad-video-sample-*.mp4` (+ posters).
+  They are fictional-brand samples with no AdvanSEM branding inside (checked frame by frame); 20 are shown,
+  click-to-play, nothing downloads until play. The page says plainly they are samples for fictional brands.
+- Menu: Services › Media Buying now opens the new page (budget sub-items unchanged); Ad Videos and Industries added.
+- Contact form: "Ad Videos" option; `/contact/?service=Ad%20Videos` pre-selects it (used by the order buttons).
+- Arabic: name fixed again to "منعم" where machine translation wrote "مونيم"; "Media Buying" → "ميديا باينج".
+- Page generator kept at `build_pages.py` (the content of the three pages lives there).
+
+### Found, needs you
+- **Email to info@abdelmonemhassan.com cannot be delivered.** The MX record points to `mail.abdelmonemhassan.com`,
+  which has no DNS record. The mailbox exists on the hosting server (198.12.243.34). Fix: add an A record
+  `mail` → `198.12.243.34` in GoDaddy DNS (or in Cloudflare, DNS only / grey cloud).
+- **Cloudflare** (as on advansem.com, which gets edge caching, Brotli and HTTP/3): needs your Cloudflare account and a
+  nameserver change at GoDaddy. Records to carry over: A @ → 198.12.243.34; CNAME www, webmail, autodiscover → @;
+  MX @ → mail.abdelmonemhassan.com (priority 0); TXT SPF `v=spf1 a mx ptr include:secureserver.net ~all`;
+  TXT google-site-verification and openai-domain-verification; plus the new A `mail` record (DNS only).
+
 ## Needs your decision or input
 1. Confirm these FAQ answers before publishing: campaigns run in the client's own ad accounts; ad spend is paid
    to the platform, not included in the fee; first 2–4 weeks are testing; you audit tracking before spending.

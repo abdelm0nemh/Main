@@ -1,4 +1,17 @@
-/* Appended to growth-child/style.css (theme Version bumped 1.0.0 -> 1.0.1) */
+/*
+Theme Name:		 Growth Child
+Theme URI:		 https://wp.quomodosoft.com/growth
+Description:	 Growth Child is a child theme of Growth
+Author:			 QuomodoTheme
+Author URI:		 http://quomodosoft.com/
+Template:		 growth
+Version:		 1.0.2
+Text Domain:	 growth-child
+*/
+
+/*
+* Add your custom styles here
+*/
 
 /* Page titles are H1 now (they were H3): keep the old spacing. */
 .header-area h1.page-title{margin:0}
@@ -16,3 +29,7 @@
 .monem-center .elementor-widget-container{text-align:center}
 /* FAQ accordion: answers keep the theme's link colour */
 .monem-faq .elementor-tab-content a{color:#ffc576;text-decoration:underline}
+
+/* Links inside text paragraphs on the service pages look like links */
+.monem-links a{color:#ffc576;text-decoration:underline}
+.monem-links a:hover{text-decoration:none}
