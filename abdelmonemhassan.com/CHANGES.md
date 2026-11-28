@@ -137,8 +137,9 @@ Measured with Lighthouse (mobile) from a real browser before and after each chan
   Public resolvers return Cloudflare IPs for @ and www, 198.12.243.34 for mail.
 - Cloudflare's "origin IP partially exposed" note is expected: mail/webmail/autodiscover share the server IP and must
   stay DNS only for email to work.
+- DMARC added 2026-11-28 (p=none, reports to Cloudflare DMARC Management).
 - Still open: delete the API token shown in the chat screenshot; page-cache rules stay disabled until a purge-only
-  token is connected to WordPress; optional DMARC record (Cloudflare recommendation).
+  token is connected to WordPress.
 
 ## Needs your decision or input
 1. Confirm these FAQ answers before publishing: campaigns run in the client's own ad accounts; ad spend is paid

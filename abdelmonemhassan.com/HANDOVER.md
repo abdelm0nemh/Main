@@ -44,10 +44,10 @@ Read this first, then `CHANGES.md` (full change log, rounds 1–4 plus Cloudflar
   `mail` record).
 
 ## Open items (in order)
-1. **Add DMARC** (Monem approved): Cloudflare → DNS → Records → Add record: TXT, name `_dmarc`, TTL Auto,
-   content `v=DMARC1; p=none; rua=mailto:info@abdelmonemhassan.com; fo=1`. Verify via
-   `https://dns.google/resolve?name=_dmarc.abdelmonemhassan.com&type=TXT`. Move to `p=quarantine` after
-   2–4 weeks of clean reports.
+1. **DMARC: done 2026-11-28.** Live record: `v=DMARC1; p=none; rua=mailto:…@dmarc-reports.cloudflare.net`
+   (Cloudflare DMARC Management; reports under Email → DMARC Management). Do NOT add another `_dmarc` record:
+   two DMARC records invalidate each other. Review the reports after 2–4 weeks; if only GoDaddy/secureserver
+   and other expected senders pass, change `p=none` to `p=quarantine` by editing the existing record.
 2. Remind Monem to **delete the Cloudflare API token** he created and showed in a screenshot (My Profile →
    API Tokens), and regenerate the R2 keys shown in the same screenshot if still in use.
 3. Optional: purge-only token + purge-on-save integration, then enable the page-cache rules.
