@@ -151,3 +151,22 @@ Measured with Lighthouse (mobile) from a real browser before and after each chan
 6. Submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 7. Comments are open on posts with no spam filter (Akismet is inactive).
 8. Optional: link your Person entity to AdvanSEM as founder, or keep the two fully separate.
+
+## 2026-12-02: email client, hero particles, clean-up
+- **Email in Apple Mail stopped after the Cloudflare proxy went on**: the account used `abdelmonemhassan.com` as its
+  IMAP/SMTP server, which now points to Cloudflare (web traffic only). Fixed by using `mail.abdelmonemhassan.com`
+  (IMAP 993 SSL, SMTP 465 SSL); its certificate covers mail/webmail/autodiscover/autoconfig. Confirmed working.
+- **Hero particles only started after a mouse move/tap.** Cause: WP Rocket "Delay JavaScript execution" holds every
+  script, and Growth Core starts the particles from Elementor's front-end scripts. `inc/monem-perf.php` now excludes
+  only the particle library (`growthcore/assets/js/particle-min.js`) and a tiny starter script from the delay, starts
+  each particle section on page load, then removes `particle-active` so Growth Core does not start it twice.
+  Verified in a real browser (desktop + mobile, EN/AR/ES): particles run before any interaction, still one canvas
+  after interaction, no errors. Previous file: `private-backups-moved-from-public_html/child-theme-before-particles-20261202/`.
+- **Clean-up** (snapshot of 16 pages before/after: identical text and structure, no new log entries):
+  - Deactivated (not deleted) **Unyson** (abandoned framework; nothing on the site uses it; logged deprecation
+    warnings) and **Mailchimp for WP** (no API key, its one form is not placed anywhere).
+  - Theme Options custom CSS: the `.subs-box` background image URL changed from `http://` to `https://`.
+  - Checked and kept: Element Ready Lite (it builds the site footer, template 2754), Endurance Page Cache mu-plugin
+    (host plugin, cache level 0, so no double caching with WP Rocket), the Customizer CSS that hides the
+    TranslatePress language popup (the popup's add-on still logs warnings; fixing it needs the TranslatePress
+    Business update), Duplicate Page, CMB2, Classic Editor, Setmore/Koalendar (used on Consultation/Meeting pages).
