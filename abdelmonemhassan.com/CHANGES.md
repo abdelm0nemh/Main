@@ -170,3 +170,13 @@ Measured with Lighthouse (mobile) from a real browser before and after each chan
     (host plugin, cache level 0, so no double caching with WP Rocket), the Customizer CSS that hides the
     TranslatePress language popup (the popup's add-on still logs warnings; fixing it needs the TranslatePress
     Business update), Duplicate Page, CMB2, Classic Editor, Setmore/Koalendar (used on Consultation/Meeting pages).
+
+## 2026-12-04: Consultation page switched to the free Koalendar booking
+- `/consultation/` (page 2361) now shows the free Koalendar booking widget (`[koalendar link="https://koalendar.com/e/meet-with-monem"]`,
+  the same one as `/meeting/`). The widget was already on the page but hidden; it is now visible on desktop, tablet and mobile.
+  The paid Setmore iframe (`https://monem.setmore.com/monem`) was taken off the page.
+- The paid version is kept as a **draft page 4611 "Consultation – Paid (Setmore) – saved copy"** (exact copy of the old layout,
+  noindex), plus the old layout in the `_monem_elementor_backup_20261204` meta on page 2361. To bring it back: open page 4611
+  in Elementor, copy the HTML widget into /consultation/ (or publish 4611 under a new address).
+- Verified: /consultation/, /ar/consultation/, /es/consultation/ load the Koalendar booking at full width on desktop and
+  mobile, no script waits for interaction, no errors; Koalendar's booking page loads and allows embedding.
